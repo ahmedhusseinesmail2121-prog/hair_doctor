@@ -1,0 +1,124 @@
+<UserControl x:Class="HairDoctor.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="34,30,34,30">
+            <Grid Margin="0,0,0,22">
+                <StackPanel>
+                    <TextBlock Text="الإعدادات" Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="بيانات الطبيب اللي بتظهر في الروشتة، القوائم الجاهزة، والنسخ الاحتياطي" Style="{StaticResource Muted}" FontSize="15" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Save_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" Margin="0,0,8,0"/>
+                        <TextBlock Text="حفظ الإعدادات"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- بيانات العيادة -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="بيانات الطبيب (رأس الروشتة)" Style="{StaticResource SectionTitle}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="18"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Margin="0,0,0,14">
+                            <TextBlock Text="اسم البرنامج / العلامة" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="ClinicNameBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0,0,0,14">
+                            <TextBlock Text="اسم الطبيب" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="DoctorNameBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Margin="0,0,0,14">
+                            <TextBlock Text="التخصص / اللقب" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="DoctorTitleBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,14">
+                            <TextBlock Text="المؤهلات (اختياري)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="QualificationsBox" Tag="مثال: ماجستير الأمراض الجلدية - جامعة القاهرة"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Margin="0,0,0,14">
+                            <TextBlock Text="تليفون التواصل" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="PhoneBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,14">
+                            <TextBlock Text="العنوان" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="AddressBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="3" Grid.ColumnSpan="3">
+                            <TextBlock Text="جملة أسفل الروشتة" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="FooterBox"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- القوائم الجاهزة -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="القوائم الجاهزة" Style="{StaticResource SectionTitle}" Margin="0,0,0,2"/>
+                    <TextBlock Text="كل سطر = عنصر. بتظهر كاختيارات سريعة وقت تسجيل الجلسات والأدوية" Style="{StaticResource Muted}" Margin="0,0,0,14"/>
+                    <UniformGrid Columns="4" Margin="-8,0">
+                        <StackPanel Margin="8,0">
+                            <TextBlock Text="أنواع العلاج" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TreatmentsBox" Style="{StaticResource MultiLine}" Height="260"/>
+                        </StackPanel>
+                        <StackPanel Margin="8,0">
+                            <TextBlock Text="المواد الكيميائية" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="ChemicalsBox" Style="{StaticResource MultiLine}" Height="260"/>
+                        </StackPanel>
+                        <StackPanel Margin="8,0">
+                            <TextBlock Text="الأدوية" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="MedicationsBox" Style="{StaticResource MultiLine}" Height="260"/>
+                        </StackPanel>
+                        <StackPanel Margin="8,0">
+                            <TextBlock Text="التشخيصات" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="DiagnosesBox" Style="{StaticResource MultiLine}" Height="260"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- النسخ الاحتياطي -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="النسخ الاحتياطي" Style="{StaticResource SectionTitle}" Margin="0,0,0,2"/>
+                    <TextBlock Text="النسخة بتشمل قاعدة البيانات وكل صور وفيديوهات المرضى في ملف ZIP واحد. ننصح بعمل نسخة أسبوعياً على فلاشة أو Google Drive"
+                               Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+                    <WrapPanel>
+                        <Button Style="{StaticResource PrimaryButton}" Margin="0,0,10,10" Click="Backup_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE896;" Margin="0,0,8,0"/>
+                                <TextBlock Text="إنشاء نسخة احتياطية"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource DangerButton}" Margin="0,0,10,10" Click="Restore_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE898;" Margin="0,0,8,0"/>
+                                <TextBlock Text="استرجاع نسخة"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" Click="OpenFolder_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" Margin="0,0,8,0"/>
+                                <TextBlock Text="فتح فولدر البيانات"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                    <TextBlock x:Name="DataPathText" Style="{StaticResource Muted}" FontSize="13" FlowDirection="LeftToRight" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

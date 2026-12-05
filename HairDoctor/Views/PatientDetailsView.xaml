@@ -1,0 +1,432 @@
+<UserControl x:Class="HairDoctor.Views.PatientDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="34,26,34,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ============ رأس الملف ============ -->
+        <Border Style="{StaticResource ShadowCard}" Padding="24,20" Margin="0,0,0,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Width="78" Height="78" CornerRadius="6" Background="{StaticResource SoftPrimaryBrush}">
+                    <TextBlock x:Name="InitialsText" FontSize="28" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="18,0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="NameText" FontSize="24" FontWeight="Bold"/>
+                        <Border Background="#E8F2F0" CornerRadius="6" Padding="10,3" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="FileNoText" Foreground="{StaticResource PrimaryBrush}" FontSize="13" FontWeight="SemiBold"/>
+                        </Border>
+                    </StackPanel>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,4">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE717;" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="PhoneText" Style="{StaticResource Muted}" FontSize="14.5"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,4">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE77B;" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="AgeGenderText" Style="{StaticResource Muted}" FontSize="14.5"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,4">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE707;" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="AddressText" Style="{StaticResource Muted}" FontSize="14.5"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,4">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE823;" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="CreatedText" Style="{StaticResource Muted}" FontSize="14.5"/>
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SuccessButton}" Margin="0,0,8,0" Click="WhatsApp_Click" ToolTip="إرسال رسالة واتساب">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8BD;" Margin="0,0,8,0"/>
+                            <TextBlock Text="واتساب"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Prescription_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE749;" Margin="0,0,8,0"/>
+                            <TextBlock Text="روشتة"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="PrintReport_Click" ToolTip="طباعة ملف المريض كامل">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE7C3;" Margin="0,0,8,0"/>
+                            <TextBlock Text="طباعة الملف"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource IconButton}" Content="&#xE70F;" ToolTip="تعديل البيانات" Click="Edit_Click" FontSize="17"/>
+                    <Button Style="{StaticResource IconButton}" Content="&#xE72A;" ToolTip="رجوع لقائمة المرضى" Click="Back_Click" FontSize="17"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ============ التابات ============ -->
+        <TabControl x:Name="Tabs" Grid.Row="1" Margin="0,12,0,0">
+
+            <!-- نظرة عامة -->
+            <TabItem Header="نظرة عامة">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="18"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                                <StackPanel>
+                                    <TextBlock Text="التشخيص" Style="{StaticResource SectionTitle}"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="الحالة" Style="{StaticResource FieldLabel}"/>
+                                            <TextBlock x:Name="DiagnosisText" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="درجة التساقط" Style="{StaticResource FieldLabel}"/>
+                                            <TextBlock x:Name="StageText" FontSize="16" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                                <StackPanel>
+                                    <TextBlock Text="التاريخ المرضي والحساسية" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock x:Name="HistoryText" TextWrapping="Wrap" FontSize="15" LineHeight="24"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="ملاحظات" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock x:Name="NotesText" TextWrapping="Wrap" FontSize="15" LineHeight="24"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <UniformGrid Columns="2" Margin="-6,-6,-6,12">
+                                <Border Style="{StaticResource Card}" Margin="6" Padding="16">
+                                    <StackPanel>
+                                        <TextBlock x:Name="SessionsCountText" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="عدد الجلسات" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Card}" Margin="6" Padding="16">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TotalPaidText" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="إجمالي المدفوع" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Card}" Margin="6" Padding="16">
+                                    <StackPanel>
+                                        <TextBlock x:Name="ActiveMedsText" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="أدوية مستمرة" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Card}" Margin="6" Padding="16">
+                                    <StackPanel>
+                                        <TextBlock x:Name="MediaCountText" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="صور وفيديوهات" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="موعد المتابعة القادم" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock x:Name="LastVisitText" Style="{StaticResource Muted}" Margin="0,-6,0,12"/>
+                                    <DatePicker x:Name="NextVisitPicker"/>
+                                    <TextBlock x:Name="NextVisitWhen" Foreground="#0E6A5F" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                        <Button Style="{StaticResource PrimaryButton}" Content="حفظ الموعد" Click="SaveNextVisit_Click"/>
+                                        <Button Style="{StaticResource SuccessButton}" Content="تذكير واتساب" Margin="8,0,0,0" Click="Remind_Click"/>
+                                    </StackPanel>
+                                    <WrapPanel Margin="0,12,0,0">
+                                        <Button Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="13" Margin="0,0,6,6" Content="+ أسبوعين" Tag="14" Click="QuickDate_Click"/>
+                                        <Button Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="13" Margin="0,0,6,6" Content="+ شهر" Tag="30" Click="QuickDate_Click"/>
+                                        <Button Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="13" Margin="0,0,6,6" Content="+ شهرين" Tag="60" Click="QuickDate_Click"/>
+                                        <Button Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="13" Margin="0,0,6,6" Content="+ 3 شهور" Tag="90" Click="QuickDate_Click"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- الجلسات -->
+            <TabItem Header="الجلسات والعلاج">
+                <Border Style="{StaticResource Card}" Padding="14">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Margin="8,4,8,12">
+                            <StackPanel>
+                                <TextBlock Text="سجل جلسات العلاج" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                <TextBlock Text="نوع العلاج والمواد الكيميائية المستخدمة في كل جلسة" Style="{StaticResource Muted}"/>
+                            </StackPanel>
+                            <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="AddSession_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,8,0"/>
+                                    <TextBlock Text="جلسة جديدة"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                        <Grid>
+                            <DataGrid x:Name="SessionsGrid" RowHeight="NaN" MinRowHeight="52" MouseDoubleClick="SessionsGrid_MouseDoubleClick">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="#" Binding="{Binding Id}" Width="50"/>
+                                    <DataGridTextColumn Header="التاريخ" Binding="{Binding Date, StringFormat=yyyy/MM/dd}" Width="110"/>
+                                    <DataGridTemplateColumn Header="نوع العلاج" Width="1.3*" SortMemberPath="TreatmentType">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#E8F2F0" CornerRadius="6" Padding="10,4" HorizontalAlignment="Left" Margin="0,8">
+                                                    <TextBlock Text="{Binding TreatmentType}" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="المنطقة" Binding="{Binding TreatedArea}" Width="0.8*" ElementStyle="{StaticResource WrapCell}"/>
+                                    <DataGridTextColumn Header="المواد الكيميائية المستخدمة" Binding="{Binding Chemicals}" Width="2*" ElementStyle="{StaticResource WrapCell}"/>
+                                    <DataGridTextColumn Header="التكلفة" Binding="{Binding CostText}" Width="100" SortMemberPath="Cost"/>
+                                    <DataGridTextColumn Header="ملاحظات" Binding="{Binding Notes}" Width="1.2*" ElementStyle="{StaticResource WrapCell}"/>
+                                    <DataGridTemplateColumn Width="Auto">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button Style="{StaticResource IconButton}" Content="&#xE70F;" ToolTip="تعديل" Tag="{Binding Id}" Click="EditSession_Click"/>
+                                                    <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="حذف" Tag="{Binding Id}" Click="DeleteSession_Click"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock x:Name="SessionsEmpty" Text="لم يتم تسجيل أي جلسات بعد" Style="{StaticResource Muted}" FontSize="15"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        </Grid>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- الأدوية -->
+            <TabItem Header="الأدوية">
+                <Border Style="{StaticResource Card}" Padding="14">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Margin="8,4,8,12">
+                            <StackPanel>
+                                <TextBlock Text="الأدوية والعلاج المنزلي" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                <TextBlock Text="الأدوية المستمرة بتظهر تلقائياً في الروشتة" Style="{StaticResource Muted}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="Prescription_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE749;" Margin="0,0,8,0"/>
+                                        <TextBlock Text="طباعة الروشتة"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource PrimaryButton}" Click="AddMed_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,8,0"/>
+                                        <TextBlock Text="إضافة دواء"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                        <Grid>
+                            <DataGrid x:Name="MedsGrid" MouseDoubleClick="MedsGrid_MouseDoubleClick">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="اسم الدواء" Binding="{Binding Name}" Width="1.8*" FontWeight="SemiBold" ElementStyle="{StaticResource WrapCell}"/>
+                                    <DataGridTextColumn Header="الجرعة" Binding="{Binding Dose}" Width="*"/>
+                                    <DataGridTextColumn Header="التكرار" Binding="{Binding Frequency}" Width="*"/>
+                                    <DataGridTextColumn Header="المدة" Binding="{Binding Duration}" Width="0.8*"/>
+                                    <DataGridTextColumn Header="التعليمات" Binding="{Binding Instructions}" Width="1.4*" ElementStyle="{StaticResource WrapCell}"/>
+                                    <DataGridTextColumn Header="بتاريخ" Binding="{Binding PrescribedAt, StringFormat=yyyy/MM/dd}" Width="100"/>
+                                    <DataGridTemplateColumn Header="الحالة" Width="90" SortMemberPath="IsActive">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border x:Name="badge" Background="#E8F2F0" CornerRadius="6" Padding="10,3" HorizontalAlignment="Left">
+                                                    <TextBlock x:Name="txt" Text="{Binding StatusText}" Foreground="#0E6A5F" FontSize="13.5" FontWeight="SemiBold"/>
+                                                </Border>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                                        <Setter TargetName="badge" Property="Background" Value="#F3F4F6"/>
+                                                        <Setter TargetName="txt" Property="Foreground" Value="#6B7280"/>
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Width="Auto">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button Style="{StaticResource IconButton}" Content="&#xE8AB;" ToolTip="إيقاف / استئناف" Tag="{Binding Id}" Click="ToggleMed_Click"/>
+                                                    <Button Style="{StaticResource IconButton}" Content="&#xE70F;" ToolTip="تعديل" Tag="{Binding Id}" Click="EditMed_Click"/>
+                                                    <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="حذف" Tag="{Binding Id}" Click="DeleteMed_Click"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock x:Name="MedsEmpty" Text="لا توجد أدوية مسجلة" Style="{StaticResource Muted}" FontSize="15"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        </Grid>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- الصور والفيديو -->
+            <TabItem Header="الصور والفيديو">
+                <Border Style="{StaticResource Card}" Padding="18" AllowDrop="True" Drop="Media_Drop" DragOver="Media_DragOver">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Margin="0,0,0,16">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <RadioButton x:Name="MediaAll" Style="{StaticResource Chip}" Content="الكل" IsChecked="True" Margin="0,0,8,0" Click="MediaFilter_Click"/>
+                                <RadioButton x:Name="MediaBefore" Style="{StaticResource Chip}" Content="قبل العلاج" Margin="0,0,8,0" Click="MediaFilter_Click"/>
+                                <RadioButton x:Name="MediaDuring" Style="{StaticResource Chip}" Content="أثناء العلاج" Margin="0,0,8,0" Click="MediaFilter_Click"/>
+                                <RadioButton x:Name="MediaAfter" Style="{StaticResource Chip}" Content="بعد العلاج" Margin="0,0,8,0" Click="MediaFilter_Click"/>
+                                <RadioButton x:Name="MediaVideos" Style="{StaticResource Chip}" Content="الفيديوهات" Margin="0" Click="MediaFilter_Click"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="المرحلة:" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="StageCombo" Width="150" Margin="0,0,10,0"/>
+                                <Button Style="{StaticResource PrimaryButton}" Click="AddMedia_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE722;" Margin="0,0,8,0"/>
+                                        <TextBlock Text="إضافة صور / فيديو"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl x:Name="MediaList">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Width="228" Margin="0,0,16,16" Background="White" CornerRadius="6"
+                                                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                                                <StackPanel>
+                                                    <Grid Height="160" Cursor="Hand" Tag="{Binding}" MouseLeftButtonUp="MediaTile_Click" FlowDirection="LeftToRight">
+                                                        <Border CornerRadius="7,7,0,0" Background="#0F172A"/>
+                                                        <Border CornerRadius="7,7,0,0">
+                                                            <Border.Background>
+                                                                <ImageBrush Stretch="UniformToFill"
+                                                                            ImageSource="{Binding FullPath, Converter={StaticResource PathToImage}, ConverterParameter=420}"/>
+                                                            </Border.Background>
+                                                        </Border>
+                                                        <!-- أيقونة الفيديو -->
+                                                        <Border Width="56" Height="56" CornerRadius="6" Background="#CCFFFFFF"
+                                                                Visibility="{Binding IsVideo, Converter={StaticResource BoolToVis}}">
+                                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="22" Foreground="#0E6A5F" HorizontalAlignment="Center" Margin="3,0,0,0"/>
+                                                        </Border>
+                                                        <!-- شارة المرحلة -->
+                                                        <Border x:Name="stageBadge" Background="#0E6A5F" CornerRadius="6" Padding="9,3" Margin="10"
+                                                                HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                            <TextBlock Text="{Binding Stage}" Foreground="White" FontSize="11.5" FontWeight="SemiBold"/>
+                                                        </Border>
+                                                    </Grid>
+                                                    <Grid Margin="12,10,6,10">
+                                                        <StackPanel Margin="0,0,34,0">
+                                                            <TextBlock Text="{Binding Caption}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding AddedAt, StringFormat='yyyy/MM/dd - hh:mm tt'}" Style="{StaticResource Muted}" FontSize="11.5"/>
+                                                        </StackPanel>
+                                                        <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="حذف" HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center" Tag="{Binding Id}" Click="DeleteMedia_Click"/>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </Border>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding Stage}" Value="بعد العلاج">
+                                                    <Setter TargetName="stageBadge" Property="Background" Value="#0E6A5F"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Stage}" Value="أثناء العلاج">
+                                                    <Setter TargetName="stageBadge" Property="Background" Value="#9A6700"/>
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                            <Border x:Name="MediaEmpty" BorderBrush="#B9D4CE" BorderThickness="2" CornerRadius="6" Background="#FAFBFB"
+                                    Padding="40" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE898;" FontSize="40" Foreground="#0E6A5F" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="اسحب الصور والفيديوهات هنا" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,14,0,4"/>
+                                    <TextBlock Text="أو اضغط على «إضافة صور / فيديو» — اختار المرحلة الأول (قبل / أثناء / بعد)" Style="{StaticResource Muted}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- مقارنة قبل وبعد -->
+            <TabItem Header="مقارنة قبل وبعد">
+                <Border Style="{StaticResource Card}" Padding="18">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="18"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="صورة قبل" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="BeforeCombo" DisplayMemberPath="Display" SelectionChanged="CompareCombo_SelectionChanged"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="صورة بعد" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="AfterCombo" DisplayMemberPath="Display" SelectionChanged="CompareCombo_SelectionChanged"/>
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+                            <Slider x:Name="CompareSlider" Minimum="0" Maximum="1" Value="0.5" FlowDirection="LeftToRight"
+                                    ValueChanged="CompareSlider_ValueChanged"/>
+                            <TextBlock Text="حرّك الشريط أو اسحب على الصورة للمقارنة بين قبل وبعد" Style="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <Grid>
+                            <Grid x:Name="CompareHost" FlowDirection="LeftToRight" Background="#0B1020" ClipToBounds="True" Cursor="SizeWE"
+                                  SizeChanged="CompareHost_SizeChanged" MouseMove="CompareHost_MouseMove" MouseLeftButtonDown="CompareHost_MouseMove">
+                                <Image x:Name="AfterImage" Stretch="Uniform"/>
+                                <Image x:Name="BeforeImage" Stretch="Uniform"/>
+                                <Border x:Name="Divider" Width="3" Background="White" HorizontalAlignment="Left" IsHitTestVisible="False">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.6"/>
+                                    </Border.Effect>
+                                </Border>
+                                <Border Background="#CC0E6A5F" CornerRadius="6" Padding="12,4" Margin="14" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
+                                    <TextBlock Text="قبل" Foreground="White" FontWeight="Bold"/>
+                                </Border>
+                                <Border Background="#CC3F4B48" CornerRadius="6" Padding="12,4" Margin="14" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False">
+                                    <TextBlock Text="بعد" Foreground="White" FontWeight="Bold"/>
+                                </Border>
+                            </Grid>
+                            <TextBlock x:Name="CompareEmpty" Text="ضيف صور «قبل العلاج» و«بعد العلاج» من تاب الصور عشان تقدر تقارن"
+                                       Foreground="#D5E5E1" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        </Grid>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

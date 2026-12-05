@@ -1,0 +1,92 @@
+<Window x:Class="HairDoctor.Views.SessionEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="جلسة علاج" Width="760" Style="{StaticResource DialogWindow}" WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" Padding="30,14" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="TitleText" Text="جلسة علاج جديدة" Foreground="{StaticResource TextBrush}" FontSize="19" FontWeight="Bold"/>
+                    <TextBlock x:Name="PatientText" Foreground="{StaticResource MutedBrush}" FontSize="14"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="White" Padding="30,16" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource PrimaryButton}" Click="Save_Click" MinWidth="130">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" Margin="0,0,8,0"/>
+                            <TextBlock Text="حفظ الجلسة"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SecondaryButton}" Content="إلغاء" IsCancel="True" Margin="10,0,0,0" MinWidth="100"/>
+                </StackPanel>
+                <TextBlock x:Name="SelectedCountText" Style="{StaticResource Muted}" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            </Grid>
+        </Border>
+
+        <ScrollViewer MaxHeight="620" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30,24,30,14">
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="تاريخ الجلسة *" Style="{StaticResource FieldLabel}"/>
+                        <DatePicker x:Name="DatePick"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="نوع العلاج *" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="TypeCombo" IsEditable="True"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="200"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="منطقة العلاج" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="AreaBox" Tag="مثال: مقدمة الرأس، الفروة كاملة، منطقة التاج"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="التكلفة (ج.م)" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="CostBox" Tag="0"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="المواد الكيميائية المستخدمة" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+                <TextBlock Text="اضغط على المادة لاختيارها — وتقدر تضيف مادة جديدة مش موجودة في القائمة" Style="{StaticResource Muted}" Margin="0,0,0,12"/>
+                <Border Background="White" CornerRadius="6" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="14,14,6,6" Margin="0,0,0,10">
+                    <WrapPanel x:Name="ChemicalsPanel"/>
+                </Border>
+                <Grid Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="NewChemicalBox" Tag="مادة أخرى + التركيز (مثال: مينوكسيديل 2%)" KeyDown="NewChemicalBox_KeyDown"/>
+                    <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="+ إضافة" Margin="10,0,0,0" Click="AddChemical_Click"/>
+                </Grid>
+
+                <TextBlock Text="ملاحظات الجلسة" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="NotesBox" Style="{StaticResource MultiLine}" Tag="رد فعل المريض، الكمية المستخدمة، ملاحظات للجلسة القادمة..."/>
+
+                <CheckBox x:Name="SetNextVisitCheck" Margin="0,14,0,0" Content="تحديد موعد المتابعة القادم بعد:" IsChecked="False"/>
+                <ComboBox x:Name="NextVisitCombo" Width="200" HorizontalAlignment="Left" Margin="24,8,0,0" SelectedIndex="2">
+                    <ComboBoxItem Content="أسبوع" Tag="7"/>
+                    <ComboBoxItem Content="أسبوعين" Tag="14"/>
+                    <ComboBoxItem Content="شهر" Tag="30"/>
+                    <ComboBoxItem Content="شهرين" Tag="60"/>
+                    <ComboBoxItem Content="3 شهور" Tag="90"/>
+                </ComboBox>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,64 @@
+<Window x:Class="HairDoctor.Views.MedicationEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="دواء" Width="640" Style="{StaticResource DialogWindow}" WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" Padding="30,14" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="TitleText" Text="إضافة دواء" Foreground="{StaticResource TextBrush}" FontSize="19" FontWeight="Bold" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="White" Padding="30,16" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource PrimaryButton}" Content="حفظ" Click="Save_Click" IsDefault="True" MinWidth="120"/>
+                <Button Style="{StaticResource SecondaryButton}" Content="إلغاء" IsCancel="True" Margin="10,0,0,0" MinWidth="100"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Margin="30,24,30,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,16">
+                <TextBlock Text="اسم الدواء *" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="NameCombo" IsEditable="True"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Margin="0,0,0,16">
+                <TextBlock Text="الجرعة" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="DoseCombo" IsEditable="True"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,16">
+                <TextBlock Text="التكرار" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="FrequencyCombo" IsEditable="True"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Margin="0,0,0,16">
+                <TextBlock Text="المدة" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="DurationCombo" IsEditable="True"/>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,16">
+                <TextBlock Text="تاريخ الوصف" Style="{StaticResource FieldLabel}"/>
+                <DatePicker x:Name="DatePick"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Grid.ColumnSpan="3" Margin="0,0,0,16">
+                <TextBlock Text="تعليمات الاستخدام" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="InstructionsBox" Style="{StaticResource MultiLine}" MinHeight="64" Tag="مثال: بعد الأكل، يوضع على فروة رأس جافة، يُترك 4 ساعات..."/>
+            </StackPanel>
+
+            <CheckBox x:Name="ActiveCheck" Grid.Row="4" Grid.ColumnSpan="3" Content="الدواء مستمر (يظهر في الروشتة)" IsChecked="True" Margin="0,0,0,10"/>
+        </Grid>
+    </DockPanel>
+</Window>
