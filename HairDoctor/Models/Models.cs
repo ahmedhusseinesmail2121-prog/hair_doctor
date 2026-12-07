@@ -93,7 +93,7 @@ public class PatientRow
 
     public string Initials => Helpers.Initials(FullName);
     public string LastVisitText => LastVisit?.ToString("yyyy/MM/dd") ?? "—";
-    public string NextVisitText => NextVisit?.ToString("yyyy/MM/dd") ?? "—";
+    public string NextVisitText => NextVisit.HasValue ? Helpers.VisitText(NextVisit.Value) : "—";
     public string WhenText => Helpers.RelativeDay(NextVisit);
     public string DiagnosisText => string.IsNullOrWhiteSpace(Diagnosis) ? "بدون تشخيص" : Diagnosis;
 }

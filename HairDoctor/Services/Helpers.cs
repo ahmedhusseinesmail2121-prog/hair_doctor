@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 
 namespace HairDoctor.Services;
@@ -64,6 +65,50 @@ public static class Helpers
 
     public static string Money(double v) => $"{v:N0} ج.م";
 
+    // ---------- وقت موعد المتابعة ----------
+    // الوقت 12:00 ص بيتعامل معاه كأنه "بدون وقت" (المواعيد القديمة كلها كده)
+    public static bool HasTime(DateTime d) => d.TimeOfDay != TimeSpan.Zero;
+
+    public static string TimeText(DateTime d) => d.ToString("hh:mm tt", Arabic);
+
+    /// <summary>التاريخ مع الساعة لو الساعة متحددة: 2026/12/07 • 05:30 م</summary>
+    public static string VisitText(DateTime d) =>
+        d.ToString("yyyy/MM/dd") + (HasTime(d) ? "  •  " + TimeText(d) : "");
+
+    /// <summary>للجمل: " الساعة 05:30 م" أو نص فاضي</summary>
+    public static string AtTime(DateTime d) => HasTime(d) ? " الساعة " + TimeText(d) : "";
+
+    const int FirstSlotHour = 9, LastSlotHour = 23, SlotMinutes = 15;
+
+    /// <summary>قائمة أوقات كل 15 دقيقة من 9 ص لـ 11 م، وأولها "بدون وقت"</summary>
+    public static void FillTimeCombo(ComboBox combo)
+    {
+        combo.Items.Clear();
+        combo.Items.Add(new ComboBoxItem { Content = "بدون وقت", Tag = TimeSpan.Zero });
+        for (var t = TimeSpan.FromHours(FirstSlotHour); t <= TimeSpan.FromHours(LastSlotHour); t += TimeSpan.FromMinutes(SlotMinutes))
+            combo.Items.Add(new ComboBoxItem { Content = TimeText(DateTime.Today + t), Tag = t });
+        combo.SelectedIndex = 0;
+    }
+
+    public static void SetTimeCombo(ComboBox combo, DateTime? visit)
+    {
+        var time = visit.HasValue && HasTime(visit.Value) ? visit.Value.TimeOfDay : TimeSpan.Zero;
+        var item = combo.Items.OfType<ComboBoxItem>().FirstOrDefault(i => i.Tag is TimeSpan t && t == time);
+        if (item == null) // وقت خارج القائمة (مثلاً اتسجل بطريقة تانية): نضيفه عشان مايضيعش
+        {
+            item = new ComboBoxItem { Content = TimeText(DateTime.Today + time), Tag = time };
+            combo.Items.Add(item);
+        }
+        combo.SelectedItem = item;
+    }
+
+    public static TimeSpan GetTimeCombo(ComboBox combo) =>
+        combo.SelectedItem is ComboBoxItem { Tag: TimeSpan t } ? t : TimeSpan.Zero;
+
+    /// <summary>تاريخ من DatePicker + وقت من قائمة الأوقات</summary>
+    public static DateTime? CombineVisit(DateTime? date, ComboBox timeCombo) =>
+        date?.Date + GetTimeCombo(timeCombo);
+
     public static string OrDash(string s) => string.IsNullOrWhiteSpace(s) ? "—" : s;
 
     public static string RelativeDay(DateTime? date)
@@ -105,7 +150,7 @@ public static class Helpers
     {
         var s = SettingsService.Current;
         return $"مرحباً {name}\n" +
-               $"نذكّرك بموعد المتابعة في {s.ClinicName} يوم {date.ToString("dddd d/M/yyyy", Arabic)}.\n" +
+               $"نذكّرك بموعد المتابعة في {s.ClinicName} يوم {date.ToString("dddd d/M/yyyy", Arabic)}{AtTime(date)}.\n" +
                $"{s.PrescriptionFooter}";
     }
 

@@ -149,6 +149,8 @@
                                     <TextBlock Text="موعد المتابعة القادم" Style="{StaticResource SectionTitle}"/>
                                     <TextBlock x:Name="LastVisitText" Style="{StaticResource Muted}" Margin="0,-6,0,12"/>
                                     <DatePicker x:Name="NextVisitPicker"/>
+                                    <TextBlock Text="الوقت" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="NextVisitTime" MaxDropDownHeight="260"/>
                                     <TextBlock x:Name="NextVisitWhen" Foreground="#0E6A5F" FontWeight="SemiBold" Margin="0,8,0,0"/>
                                     <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
                                         <Button Style="{StaticResource PrimaryButton}" Content="حفظ الموعد" Click="SaveNextVisit_Click"/>

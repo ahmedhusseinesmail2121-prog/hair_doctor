@@ -17,6 +17,7 @@ public partial class SessionEditWindow : Window
     public SessionEditWindow(int patientId, int? sessionId = null)
     {
         InitializeComponent();
+        Helpers.FillTimeCombo(NextVisitTime);
         _patientId = patientId;
         _sessionId = sessionId;
 
@@ -113,7 +114,7 @@ public partial class SessionEditWindow : Window
 
         if (SetNextVisitCheck.IsChecked == true && NextVisitCombo.SelectedItem is ComboBoxItem { Tag: string days })
         {
-            var next = session.Date.AddDays(int.Parse(days));
+            var next = session.Date.Date.AddDays(int.Parse(days)) + Helpers.GetTimeCombo(NextVisitTime);
             var p = db.Patients.Find(_patientId);
             if (p != null && (next >= DateTime.Today ||
                 Helpers.Confirm($"موعد المتابعة المحسوب ({next:yyyy/MM/dd}) فات.\nهل تريد تسجيله رغم كده؟\n\nلو اخترت \"لا\" هتتحفظ الجلسة والموعد الحالي يفضل زي ما هو.")))

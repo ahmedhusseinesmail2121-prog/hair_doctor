@@ -216,7 +216,7 @@ public static class PrintService
         }
 
         if (includeNextVisit && p.NextVisit.HasValue)
-            doc.Blocks.Add(P($"موعد المتابعة القادم: {p.NextVisit.Value.ToString("dddd d/M/yyyy", Helpers.Arabic)}",
+            doc.Blocks.Add(P($"موعد المتابعة القادم: {p.NextVisit.Value.ToString("dddd d/M/yyyy", Helpers.Arabic)}{Helpers.AtTime(p.NextVisit.Value)}",
                              14, true, Accent, 0).WithTop(16));
 
         doc.Blocks.Add(Footer());
@@ -237,7 +237,7 @@ public static class PrintService
             ("العنوان", p.Address),
             ("الوظيفة", p.Occupation),
             ("تاريخ التسجيل", p.CreatedAt.ToString("yyyy/MM/dd")),
-            ("الزيارة القادمة", p.NextVisit?.ToString("yyyy/MM/dd")),
+            ("الزيارة القادمة", p.NextVisit.HasValue ? Helpers.VisitText(p.NextVisit.Value) : null),
             ("رقم الملف", p.Id.ToString("0000"))));
 
         doc.Blocks.Add(SectionTitle("التشخيص"));

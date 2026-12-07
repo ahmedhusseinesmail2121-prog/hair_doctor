@@ -100,6 +100,8 @@
                 <StackPanel Grid.Row="6" Grid.Column="0" Margin="0,0,0,16">
                     <TextBlock Text="موعد المتابعة القادم" Style="{StaticResource FieldLabel}"/>
                     <DatePicker x:Name="NextVisitPicker"/>
+                    <TextBlock Text="الوقت" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox x:Name="NextVisitTime" MaxDropDownHeight="260"/>
                 </StackPanel>
             </Grid>
         </ScrollViewer>

@@ -86,6 +86,8 @@
                     <ComboBoxItem Content="شهرين" Tag="60"/>
                     <ComboBoxItem Content="3 شهور" Tag="90"/>
                 </ComboBox>
+                <TextBlock Text="الوقت" Style="{StaticResource FieldLabel}" Margin="24,10,0,0"/>
+                <ComboBox x:Name="NextVisitTime" Width="200" HorizontalAlignment="Left" Margin="24,4,0,0" MaxDropDownHeight="260"/>
             </StackPanel>
         </ScrollViewer>
     </DockPanel>

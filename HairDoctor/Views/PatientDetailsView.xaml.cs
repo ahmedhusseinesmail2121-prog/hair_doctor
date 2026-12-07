@@ -60,7 +60,9 @@ public partial class PatientDetailsView : UserControl
         var last = _p.Sessions.OrderByDescending(s => s.Date).FirstOrDefault();
         LastVisitText.Text = last == null ? "لم يتم تسجيل جلسات بعد" : $"آخر جلسة: {last.Date:yyyy/MM/dd} ({last.TreatmentType})";
         NextVisitPicker.SelectedDate = _p.NextVisit;
-        NextVisitWhen.Text = _p.NextVisit.HasValue ? Helpers.RelativeDay(_p.NextVisit) : "";
+        if (NextVisitTime.Items.Count == 0) Helpers.FillTimeCombo(NextVisitTime);
+        Helpers.SetTimeCombo(NextVisitTime, _p.NextVisit);
+        NextVisitWhen.Text = _p.NextVisit.HasValue ? Helpers.RelativeDay(_p.NextVisit) + Helpers.AtTime(_p.NextVisit.Value) : "";
 
         // الجلسات
         var sessions = _p.Sessions.OrderByDescending(s => s.Date).ThenByDescending(s => s.Id).ToList();
@@ -111,7 +113,7 @@ public partial class PatientDetailsView : UserControl
         {
             var p = db.Patients.Find(_id);
             if (p == null) return;
-            p.NextVisit = NextVisitPicker.SelectedDate;
+            p.NextVisit = Helpers.CombineVisit(NextVisitPicker.SelectedDate, NextVisitTime);
             db.SaveChanges();
         }
         Reload();
@@ -120,7 +122,7 @@ public partial class PatientDetailsView : UserControl
 
     void Remind_Click(object sender, RoutedEventArgs e)
     {
-        var date = NextVisitPicker.SelectedDate;
+        var date = Helpers.CombineVisit(NextVisitPicker.SelectedDate, NextVisitTime);
         if (date == null) { Helpers.Warn("حدد موعد المتابعة الأول."); return; }
         Helpers.OpenWhatsApp(_p.Phone, Helpers.ReminderMessage(_p.FullName, date.Value));
     }

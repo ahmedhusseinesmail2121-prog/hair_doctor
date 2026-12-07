@@ -20,6 +20,7 @@ public partial class PatientEditWindow : Window
     public PatientEditWindow(int? patientId = null)
     {
         InitializeComponent();
+        Helpers.FillTimeCombo(NextVisitTime);
         _id = patientId;
 
         DiagnosisCombo.ItemsSource = SettingsService.Current.Diagnoses;
@@ -43,6 +44,7 @@ public partial class PatientEditWindow : Window
                 HistoryBox.Text = p.MedicalHistory;
                 NotesBox.Text = p.Notes;
                 NextVisitPicker.SelectedDate = p.NextVisit;
+                Helpers.SetTimeCombo(NextVisitTime, p.NextVisit);
             }
         }
 
@@ -86,7 +88,7 @@ public partial class PatientEditWindow : Window
         patient.HairLossStage = StageCombo.Text.Trim();
         patient.MedicalHistory = HistoryBox.Text.Trim();
         patient.Notes = NotesBox.Text.Trim();
-        patient.NextVisit = NextVisitPicker.SelectedDate;
+        patient.NextVisit = Helpers.CombineVisit(NextVisitPicker.SelectedDate, NextVisitTime);
 
         if (!_id.HasValue) db.Patients.Add(patient);
         db.SaveChanges();
